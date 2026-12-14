@@ -61,7 +61,7 @@
 - `.syscfg` 是静态硬件配置源；GPIO 复用、方向、上下拉、输入资格和初始输出等在此配置。
 - 按当前 CCS 指令，仅通过 SysConfig MCP 读取、修改和保存 `.syscfg`；不可用普通文本编辑或脚本绕过。工具不可用时说明阻塞，不转为手改配置。
 - `board.c/.h` 等是 SysConfig 生成物，不直接编辑，不复制成另一套手工维护的源码。修改配置后检查 Problems 和生成结果，结合构建完成验证。
-- 基础阶段业务代码写在当前主程序文件。当前文件名是 `empty_driverlib_main.c`，不为符合“main.c”称呼而重命名或创建重复入口。
+- 基础阶段业务代码写在当前主程序文件，即各工程目录下与工程同名的 `.c`（如 `F28P550_EVM_DEMO01_GPIO.c`、`F28P550_EVM_DEMO02_CPUTIMER.c`）。不为符合“main.c”称呼而另建重复入口。
 - 允许主程序包含 `board.h` 并使用生成的语义名称和当前器件 DriverLib；保留既有 `Device_init()`、`Device_initGPIO()`、PIE、向量表、`Board_init()` 等初始化结构和合理顺序。
 - 不重复调用初始化，不在业务循环重新配置静态引脚或重写 `Board_init()`。运行时读按键、写 LED 与静态配置分开理解。
 - 当前不强制创建 `app/`、`sys/`、`drivers/` 等目录，也不套用“main.c 不得包含 board.h”的进阶规则。可用简单函数和清晰注释保持可读性。

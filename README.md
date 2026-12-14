@@ -16,7 +16,7 @@
 | 项目 | 当前记录 |
 |---|---|
 | CCS 工程 | `F28P550_EVM_DEMO01_GPIO/` |
-| 主程序 | [empty_driverlib_main.c](F28P550_EVM_DEMO01_GPIO/empty_driverlib_main.c)，主循环实现 KEY4(GPIO68)→LED2(GPIO11) 电平跟随（按下亮、松开灭） |
+| 主程序 | [F28P550_EVM_DEMO01_GPIO.c](F28P550_EVM_DEMO01_GPIO/F28P550_EVM_DEMO01_GPIO.c)，主循环实现 KEY4(GPIO68)→LED2(GPIO11) 电平跟随（按下亮、松开灭） |
 | 配置输入 | `F28P550_EVM_DEMO01_GPIO/F28P550_EVM_DEMO01_GPIO.syscfg`，开发时通过 SysConfig MCP 读取和修改 |
 | 初始化现状 | 主程序已有 Device、GPIO、PIE、向量表、`Board_init()` 和库初始化调用 |
 | 示例来源 | `.ccsproject` 的 origin 指向 C2000Ware 26.01.00.00 的 F28P55x DriverLib 空工程；这不是当前安装路径和活动产品版本的确认 |
@@ -24,7 +24,7 @@
 | CCS 安装线索 | 自动生成指令记载 `D:/ti/ccs2101`，换机器后以 CCS 生成内容与实际安装为准 |
 | 板级参考 | [F28P550_EVM 引脚映射](开发板资料/F28P550_EVM/F28P550_EVM_PIN_MAP.md)，使用前核对实际板卡版本、原理图和当前任务 |
 
-基础阶段所称“写在 main.c”是指现有主程序文件 `empty_driverlib_main.c`，无需改名或另建一个 main.c。允许在此包含 `board.h`、调用既有初始化并编写简单业务函数与主循环。进阶教程再明确引入分层。
+基础阶段所称“写在 main.c”是指各工程目录下与工程同名的主程序 `.c` 文件（如 `F28P550_EVM_DEMO01_GPIO.c`），无需另建一个 main.c。允许在此包含 `board.h`、调用既有初始化并编写简单业务函数与主循环。进阶教程再明确引入分层。
 
 具体按键、LED、有效电平、工具活动版本和下载目标，不在缺少核实依据时填入默认值。工程事实增多或出现多个工程后，可在各工程建立 `PROJECT_PROFILE.md`；当前不强制创建。
 

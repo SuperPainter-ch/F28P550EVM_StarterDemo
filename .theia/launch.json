@@ -9,6 +9,15 @@
                 "name": "F28P550_EVM_DEMO01_GPIO",
                 "resourceId": "/F28P550_EVM_DEMO01_GPIO"
             }
+        },
+        {
+            "name": "F28P550_EVM_DEMO02_CPUTIMER",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "F28P550_EVM_DEMO02_CPUTIMER",
+                "resourceId": "/F28P550_EVM_DEMO02_CPUTIMER"
+            }
         }
     ]
 }

@@ -1,16 +1,10 @@
-//#############################################################################
+//###########################################################################
 //
-// FILE:   empty_driverlib_main.c
+// FILE:   cla.c
 //
-//! \addtogroup driver_example_list
-//! <h1>Empty Project Example</h1> 
-//!
-//! This example is an empty project setup for Driverlib development.
-//!
+// TITLE:  CLA Driver Implementation File
 //
-//#############################################################################
-//
-//
+//###########################################################################
 // 
 // C2000Ware v26.01.00.00
 //
@@ -44,63 +38,52 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE 
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 // $
-//#############################################################################
+//###########################################################################
 
+#include "cla.h"
 
-#include "driverlib.h"
-#include "device.h"
-#include "board.h"
-#include "c2000ware_libraries.h"
-
-
+//*****************************************************************************
 //
-// Main
+// CLA_setTriggerSource()
 //
-void main(void)
+//*****************************************************************************
+void
+CLA_setTriggerSource(CLA_TaskNumber taskNumber, CLA_Trigger trigger)
 {
-    //
-    // Initialize device clock and peripherals
-    //
-    Device_init();
-    //
-    // Disable pin locks and enable internal pull-ups.
-    //
-    Device_initGPIO();
-    //
-    // Initialize PIE and clear PIE registers. Disables CPU interrupts.
-    //
-    Interrupt_initModule();
-    //
-    // Initialize the PIE vector table with pointers to the shell Interrupt
-    // Service Routines (ISR).
-    //
-    Interrupt_initVectorTable();
-    //
-    // PinMux and Peripheral Initialization
-    //
-    Board_init();
-    //
-    // C2000Ware Library initialization
-    //
-    C2000Ware_libraries_init();
-    //
-    // Enable Global Interrupt (INTM) and real time interrupt (DBGM)
-    //
-    EINT;
-    ERTM;
+    uint32_t srcSelReg;
+    uint32_t shiftVal;
 
-    while(1)
+    //
+    // Calculate the shift value for the specified task.
+    //
+    shiftVal = ((uint32_t)taskNumber * SYSCTL_CLA1TASKSRCSEL1_TASK2_S) % 32U;
+
+    //
+    // Calculate the register address for the specified task.
+    //
+    if(taskNumber <= CLA_TASK_4)
     {
         //
-        // KEY4 (GPIO68) and LED2 (GPIO11) are both active-low: the button
-        // reads 0 when pressed and 1 when released; the LED is on when the
-        // pin is driven low and off when high. Writing the button level
-        // straight to the LED therefore makes the LED follow the button.
+        // Tasks 1-4
         //
-        GPIO_writePin(myGPIOOutput0, GPIO_readPin(myGPIOInput0));
+        srcSelReg = (uint32_t)DMACLASRCSEL_BASE + SYSCTL_O_CLA1TASKSRCSEL1;
     }
-}
+    else
+    {
+        //
+        // Tasks 5-8
+        //
+        srcSelReg = (uint32_t)DMACLASRCSEL_BASE + SYSCTL_O_CLA1TASKSRCSEL2;
+    }
 
-//
-// End of File
-//
+    EALLOW;
+
+    //
+    // Write trigger selection to the appropriate register.
+    //
+    HWREG(srcSelReg) &= ~((uint32_t)SYSCTL_CLA1TASKSRCSEL1_TASK1_M
+                           << shiftVal);
+    HWREG(srcSelReg) = HWREG(srcSelReg) | ((uint32_t)trigger << shiftVal);
+
+    EDIS;
+}

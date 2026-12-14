@@ -22,7 +22,7 @@ Do NOT call any MCP tools until the central guide has been read.
 
 本系列使用 CCS 内的 Claude Code 完成配置和业务开发。常规开发允许任务范围内修改并编译修错；下载、运行和调试默认由工程师执行，仅在任务明确授权时执行。纯阅读与文档任务不触发构建。
 
-基础阶段业务写在现有主程序（当前为 `F28P550_EVM_DEMO01_GPIO/empty_driverlib_main.c`），允许包含 `board.h` 并沿用现有初始化，不强制分层。静态配置通过 SysConfig MCP 管理，生成物不手改，构建使用 Project MCP 的 `buildProject`。
+基础阶段业务写在现有主程序（当前为 `F28P550_EVM_DEMO01_GPIO/F28P550_EVM_DEMO01_GPIO.c`），允许包含 `board.h` 并沿用现有初始化，不强制分层。静态配置通过 SysConfig MCP 管理，生成物不手改，构建使用 Project MCP 的 `buildProject`。
 
 已授权且事实明确的工作连续执行；关键歧义、事实冲突或扩大范围时沟通。编译通过不等于实板验收通过；按协作规范如实报告证据和未验证项。
 
