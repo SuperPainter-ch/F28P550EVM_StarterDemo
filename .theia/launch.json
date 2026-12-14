@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "F28P550_EVM_DEMO01_GPIO",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "F28P550_EVM_DEMO01_GPIO",
+                "resourceId": "/F28P550_EVM_DEMO01_GPIO"
+            }
+        }
+    ]
+}

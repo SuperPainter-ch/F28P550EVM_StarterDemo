@@ -1,0 +1,22 @@
+# CCS 在各示例工程的一级配置目录生成 makefile、目标文件和 SysConfig 代码。
+# 限定层级，保留 device/driverlib/ccs/{Debug,Release}/driverlib.lib 等工程输入。
+/*/CPU1_RAM/
+/*/CPU1_FLASH/
+/*/CPU1_LAUNCHXL_RAM/
+/*/CPU1_LAUNCHXL_FLASH/
+
+# CCS 生成的项目级 clangd 配置和工作区缓存。
+/*/.clangd
+/.metadata/
+
+# CCS 安装路径、Agent 本地设置及随 IDE 分发的技能副本。
+# 自编技能、工作区协作规范和共享启动项 .theia/launch.json 可以入库。
+/.mcp.json
+/.codex/config.toml
+/.claude/settings.local.json
+/.claude/skills/ti-ccstudio-*/
+/.codex/skills/ti-ccstudio-*/
+
+# Windows 资源管理器生成的文件。
+Thumbs.db
+Desktop.ini
